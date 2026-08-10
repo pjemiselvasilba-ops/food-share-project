@@ -1,0 +1,158 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Light mode (default) ── */
+:root, [data-theme="light"] {
+  --green-dark:   #1B4332;
+  --green-mid:    #2D6A4F;
+  --green-light:  #52B788;
+  --green-pale:   #D8F3DC;
+  --terra:        #E76F51;
+  --terra-dark:   #C45E3E;
+  --terra-pale:   #FCE8E3;
+  --amber:        #F4A261;
+  --bg:           #F8F4EF;
+  --bg2:          #F3F4F6;
+  --white:        #FFFFFF;
+  --card:         #FFFFFF;
+  --text:         #1A1A2E;
+  --text2:        #4B5563;
+  --muted:        #6B7280;
+  --border:       #E5E7EB;
+  --shadow:       0 4px 20px rgba(0,0,0,0.08);
+  --nav-bg:       #FFFFFF;
+  --input-bg:     #FFFFFF;
+  --hover-bg:     #F3F4F6;
+  --radius:       16px;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --green-dark:   #52B788;
+  --green-mid:    #52B788;
+  --green-light:  #74C69D;
+  --green-pale:   #1B3A2D;
+  --terra:        #F4A26A;
+  --terra-dark:   #E76F51;
+  --terra-pale:   #3D1F15;
+  --amber:        #F4A261;
+  --bg:           #0F172A;
+  --bg2:          #1E293B;
+  --white:        #1E293B;
+  --card:         #1E293B;
+  --text:         #F1F5F9;
+  --text2:        #CBD5E1;
+  --muted:        #94A3B8;
+  --border:       #334155;
+  --shadow:       0 4px 20px rgba(0,0,0,0.4);
+  --nav-bg:       #0F172A;
+  --input-bg:     #1E293B;
+  --hover-bg:     #334155;
+}
+
+/* ── Base styles ── */
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* ── Buttons ── */
+.btn-green {
+  background: var(--green-mid);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-green:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-terra {
+  background: var(--terra);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-terra:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--green-mid);
+  border: 2px solid var(--green-mid);
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-outline:hover { background: var(--green-mid); color: white; }
+
+/* ── Inputs ── */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border-color 0.2s, background 0.3s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--green-light);
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s;
+}
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-green  { background: var(--green-pale); color: var(--green-mid); }
+.badge-amber  { background: #FEF3C7; color: #92400E; }
+.badge-gray   { background: var(--bg2); color: var(--muted); }
+.badge-terra  { background: var(--terra-pale); color: var(--terra-dark); }
+
+/* ── Form groups ── */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: var(--text); }
+
+/* ── Messages ── */
+.error-msg {
+  background: #FEE2E2; color: #991B1B;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; margin-bottom: 16px;
+}
+.success-msg {
+  background: var(--green-pale); color: var(--green-dark);
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 13px; margin-bottom: 16px;
+}
+
+/* ── Scrollbar (dark mode) ── */
+[data-theme="dark"] ::-webkit-scrollbar { width: 6px; }
+[data-theme="dark"] ::-webkit-scrollbar-track { background: #1E293B; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
